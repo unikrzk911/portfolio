@@ -9,7 +9,7 @@ Needs Node.js 20 or newer (https://nodejs.org).
 
 ```bash
 npm install
-npm run dev        # http://localhost:4321/portfolio/
+npm run dev        # http://localhost:4321/
 ```
 
 Other commands:
@@ -17,7 +17,7 @@ Other commands:
 ```bash
 npm test           # unit tests for the tool logic
 npm run build      # static site into dist/
-npm run preview    # serve the built site at http://localhost:4321/portfolio/
+npm run preview    # serve the built site at http://localhost:4321/
 ```
 
 ## Editing content
@@ -40,12 +40,14 @@ Tool logic lives in `src/lib/`, UI in `src/components/tools/`, and the list of t
 ## Deploying
 
 `.github/workflows/deploy.yml` builds and deploys to GitHub Pages on every push to `main`
-(Settings → Pages → Source: GitHub Actions). The site is served at `https://unikrzk911.github.io/portfolio/`.
+(Settings → Pages → Source: GitHub Actions). The site is served at `https://uniquerajak.com.np`.
 
-### Moving to a custom domain later
+### Custom domain: uniquerajak.com.np
 
-1. Add repository variables (Settings → Secrets and variables → Actions → Variables):
-   `SITE_URL=https://yourdomain.com` and `BASE_PATH=/`.
-2. Add the domain under Settings → Pages → Custom domain, and point DNS at GitHub Pages.
+- `astro.config.mjs` defaults to `https://uniquerajak.com.np` at `/`. Repository variables `SITE_URL` and `BASE_PATH` override it.
+- Settings → Pages → Custom domain is `uniquerajak.com.np`, with "Enforce HTTPS" on.
+- DNS is on Cloudflare (DNS only, not proxied): the apex has GitHub Pages A/AAAA records and `www` has a CNAME to `unikrzk911.github.io`.
 
-No code changes are needed: every internal link goes through `src/lib/url.ts`, which uses the base path.
+A `CNAME` file isn't needed because the site deploys through GitHub Actions; the custom domain setting lives in the repo settings.
+
+Every internal link goes through `src/lib/url.ts`, which uses the base path.
