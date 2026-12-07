@@ -1,0 +1,11 @@
+---
+import { url } from '../lib/url';
+
+/** Renders public/<name>.webp with a JPEG fallback. */
+interface Props { name: string; alt: string; width: number; height: number; class?: string; eager?: boolean }
+const { name, alt, width, height, class: className, eager = false } = Astro.props;
+---
+<picture>
+  <source srcset={url(`${name}.webp`)} type="image/webp" />
+  <img src={url(`${name}.jpg`)} alt={alt} width={width} height={height} class={className} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+</picture>

@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+}
+
+:root {
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --surface-2: #f5f5f7;
+  --line: rgba(0, 0, 0, 0.09);
+  --fg: #1d1d1f;
+  --muted: #6e6e73;
+  --accent: #0071e3;
+  --accent-hover: #0077ed;
+  --accent-soft: rgba(0, 113, 227, 0.1);
+  --shadow: 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.06);
+  --add-bg: rgba(52, 199, 89, 0.14);
+  --add-strong: rgba(52, 199, 89, 0.38);
+  --del-bg: rgba(255, 59, 48, 0.1);
+  --del-strong: rgba(255, 59, 48, 0.3);
+  --add-fg: #248a3d;
+  --del-fg: #d70015;
+  color-scheme: light;
+}
+.dark {
+  --bg: #0a0f1c;
+  --surface: #121a2c;
+  --surface-2: #0e1524;
+  --line: rgba(255, 255, 255, 0.09);
+  --fg: #f5f5f7;
+  --muted: #a1a1aa;
+  --accent: #0a84ff;
+  --accent-hover: #409cff;
+  --accent-soft: rgba(10, 132, 255, 0.16);
+  --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.25);
+  --add-bg: rgba(48, 209, 88, 0.14);
+  --add-strong: rgba(48, 209, 88, 0.38);
+  --del-bg: rgba(255, 69, 58, 0.14);
+  --del-strong: rgba(255, 69, 58, 0.38);
+  --add-fg: #30d158;
+  --del-fg: #ff6961;
+  color-scheme: dark;
+}
+
+html { background: var(--bg); color: var(--fg); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; letter-spacing: -0.011em; }
+h1, h2 { letter-spacing: -0.025em; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+::selection { background: var(--accent-soft); }
+
+@utility container-page { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+@utility eyebrow { @apply text-sm font-semibold text-accent; }
+@utility card { @apply rounded-2xl border border-line bg-surface shadow-[var(--shadow)] transition-[transform,border-color,box-shadow] duration-300; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed; }
+@utility btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors cursor-pointer disabled:opacity-50 bg-accent text-white hover:bg-accent-hover; }
+@utility btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors cursor-pointer disabled:opacity-50 border border-line bg-surface hover:border-accent hover:text-accent; }
+@utility btn-sm { @apply px-3 py-1 text-xs; }
+@utility chip { @apply inline-flex items-center rounded-full border border-line px-2.5 py-0.5 text-xs text-muted; }
+@utility input { @apply w-full rounded-xl border border-line bg-surface-2 px-3 py-2 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent-soft; }
+@utility textarea { @apply w-full rounded-xl border border-line bg-surface-2 px-3 py-2 outline-none focus:border-accent focus:ring-2 focus:ring-accent-soft font-mono text-[13px] leading-relaxed resize-y; }
+@utility label { @apply mb-1.5 block text-xs font-medium text-muted; }
+@utility toggle { @apply inline-flex cursor-pointer select-none items-center gap-2 rounded-full border border-line px-3 py-1.5 text-xs; }
+
+a.card:hover { transform: translateY(-2px); }
+.toggle:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.toggle:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.diff-add { background: var(--add-bg); }
+.diff-del { background: var(--del-bg); }
+.diff-add .diff-strong { background: var(--add-strong); }
+.diff-del .diff-strong { background: var(--del-strong); }
+.diff-empty { background: repeating-linear-gradient(135deg, transparent 0 6px, var(--line) 6px 7px); }
+.text-add { color: var(--add-fg); }
+.text-del { color: var(--del-fg); }
+@layer base { mark { background: transparent; color: inherit; } }

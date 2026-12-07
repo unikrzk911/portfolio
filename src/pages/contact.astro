@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactCard from '../components/ContactCard.astro';
+import { profile } from '../data/profile';
+
+const linkedinHandle = profile.linkedin.replace(/^https:\/\/(www\.)?/, '');
+---
+<Base title="Contact" description={`Get in touch with ${profile.name}.`}>
+  <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Get in Touch</h1>
+  <p class="mt-4 max-w-2xl text-muted leading-relaxed">
+    Open to data engineering and healthcare analytics work, collaborations, or just a friendly chat about trustworthy data.
+  </p>
+
+  <div class="mt-10 grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+    <div class="flex flex-col gap-3">
+      {profile.email && <ContactCard icon="mail" label="Email" value={profile.email} href={`mailto:${profile.email}`} />}
+      <ContactCard icon="pin" label="Location" value={profile.location} />
+      <ContactCard icon="linkedin" label="LinkedIn" value={linkedinHandle} href={profile.linkedin} />
+      <ContactCard icon="github" label="GitHub" value={profile.github.replace('https://', '')} href={profile.github} />
+    </div>
+
+    <form id="contact-form" class="card p-5 sm:p-6" data-email={profile.contactFormEmail}>
+      <p class="text-xs font-medium text-muted">Send a note</p>
+      <div class="mt-4 grid gap-3 sm:grid-cols-2">
+        <input name="name" required class="input" placeholder="Your name" autocomplete="name" aria-label="Your name" />
+        <input name="from" type="email" required class="input" placeholder="you@domain.com" autocomplete="email" aria-label="Your email" />
+      </div>
+      <input name="subject" class="input mt-3" placeholder="Subject" aria-label="Subject" />
+      <textarea name="message" required rows="6" class="input mt-3 resize-y" placeholder="Your message" aria-label="Message"></textarea>
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <p class="text-xs text-muted">Opens your email app with the message ready to send.</p>
+        <button type="submit" class="btn-primary">
+          Send Message
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <p class="mt-10 text-center text-sm text-accent lg:text-left">{profile.tagline} Let's make yours trustworthy.</p>
+</Base>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const field = (key: string) => String(data.get(key) ?? '').trim();
+    const subject = field('subject') || `Hello from ${field('name')}`;
+    const body = `${field('message')}\n\n— ${field('name')} (${field('from')})`;
+    const to = form.dataset.email ?? '';
+    window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>

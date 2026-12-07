@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { profile, certifications, education, skillGroups } from '../data/profile';
+---
+<Base title="About" description={`About ${profile.name}: education, certifications and skills.`}>
+  <div class="grid items-start gap-10 md:grid-cols-[minmax(0,1fr)_280px] lg:grid-cols-[minmax(0,1fr)_320px]">
+    <div>
+      <h1 class="text-4xl font-bold tracking-tight">About me</h1>
+      <div class="mt-6 max-w-2xl space-y-4 text-muted leading-relaxed">
+        <p>Healthcare data is messy by default. My job is making it trustworthy enough to audit, at scale.</p>
+        <p>I'm a healthcare data analyst and data engineer at IQVIA, working on US claims, clinical trial and member data. I started as a backend engineer in fintech, which is why I build pipelines as systems, not one-off scripts.</p>
+        <p>I'm now doing an MSc in Data Science & Computational Intelligence at Coventry University, and I mentor junior analysts on my team.</p>
+      </div>
+    </div>
+    <Photo name={profile.portraitPhoto} alt={`Portrait of ${profile.name}`} width={720} height={900} eager class="mx-auto w-full max-w-xs rounded-3xl border border-line object-cover shadow-[var(--shadow)] md:max-w-none" />
+  </div>
+
+  <section class="mt-14">
+    <h2 class="text-xl font-semibold">Certifications</h2>
+    <ul class="mt-4 divide-y divide-line border-y border-line">
+      {certifications.map((c) => (
+        <li class="flex flex-col gap-0.5 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+          {c.url
+            ? <a href={c.url} target="_blank" rel="noopener noreferrer" class="font-medium hover:text-accent hover:underline">{c.name} <span aria-hidden="true" class="text-accent">↗</span></a>
+            : <span class="font-medium">{c.name}</span>}
+          <span class="flex shrink-0 items-center gap-2 text-sm text-muted">
+            {c.issuer} · {c.year}
+            <svg class="h-4 w-4 text-accent" viewBox="0 0 20 20" fill="currentColor" role="img" aria-label="Verified"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.3a1 1 0 0 0-1.4-1.4L9 10.6 7.7 9.3a1 1 0 0 0-1.4 1.4l2 2a1 1 0 0 0 1.4 0l4-4Z" clip-rule="evenodd"/></svg>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="mt-14">
+    <h2 class="text-xl font-semibold">Education</h2>
+    <div class="mt-4 divide-y divide-line border-y border-line">
+      {education.map((e) => (
+        <div class="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between">
+          <div><p class="font-medium">{e.school}</p><p class="text-sm text-muted">{e.degree}</p></div>
+          <p class="text-sm text-muted">{e.graduated}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-14">
+    <h2 class="text-xl font-semibold">Core skills</h2>
+    <div class="mt-4 grid gap-4 sm:grid-cols-2">
+      {skillGroups.map((g) => (
+        <div class="card p-5">
+          <p class="font-medium">{g.group}</p>
+          <div class="mt-3 flex flex-wrap gap-1.5">{g.items.map((i) => <span class="chip">{i}</span>)}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

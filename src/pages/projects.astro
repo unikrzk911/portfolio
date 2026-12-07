@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects } from '../data/profile';
+---
+<Base title="Projects" description="Selected projects and tools.">
+  <h1 class="text-4xl font-bold tracking-tight">Projects</h1>
+  <p class="mt-4 max-w-2xl text-muted">Things I've built, from data tooling to this site's own developer toolbox.</p>
+  <div class="mt-10 grid gap-4 sm:grid-cols-2">
+    {projects.map((p) => (
+      <div class="card flex flex-col p-6">
+        <h2 class="text-lg font-semibold">{p.name}</h2>
+        <p class="mt-2 flex-1 text-sm text-muted leading-relaxed">{p.description}</p>
+        <div class="mt-4 flex flex-wrap gap-1.5">{p.tech.map((t) => <span class="chip">{t}</span>)}</div>
+        {p.links.length > 0 && (
+          <div class="mt-4 flex gap-4 text-sm">
+            {p.links.map((l) => <a href={l.href} target="_blank" rel="noopener" class="text-accent hover:underline">{l.label} ↗</a>)}
+          </div>
+        )}
+      </div>
+    ))}
+  </div>
+</Base>

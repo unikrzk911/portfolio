@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import { tools, categories } from '../../lib/tools-registry';
+import { url } from '../../lib/url';
+---
+<Base title="Developer Toolbox" description={`${tools.length} free developer and data tools that run entirely in your browser: diff checker, regex tester, password generator, .gitignore generator and more.`}>
+  <h1 class="text-4xl font-bold tracking-tight">Developer Toolbox</h1>
+  <p class="mt-4 max-w-2xl text-muted">{tools.length} interactive utilities for engineers and data folks. Everything runs in your browser; nothing you paste leaves your device.</p>
+
+  <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+    <div class="relative flex-1">
+      <input id="tool-search" type="search" class="input pl-9 pr-16 py-2.5" placeholder="Search tools…" aria-label="Search tools" autocomplete="off" />
+      <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <kbd class="absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-md border border-line px-1.5 py-0.5 text-[10px] text-muted sm:block">⌘K</kbd>
+    </div>
+    <p id="tool-count" class="text-xs text-muted">{tools.length}/{tools.length} tools</p>
+  </div>
+  <div class="mt-3 -mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="tablist" aria-label="Filter by category">
+    <button class="cat-chip rounded-full border px-3 py-1.5 text-xs whitespace-nowrap" data-cat="All" aria-pressed="true">All</button>
+    {categories.map((c) => <button class="cat-chip rounded-full border px-3 py-1.5 text-xs whitespace-nowrap" data-cat={c} aria-pressed="false">{c}</button>)}
+  </div>
+
+  {categories.map((c) => (
+    <section class="tool-group mt-10" data-cat={c}>
+      <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">{c}</h2>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {tools.filter((t) => t.category === c).map((t) => (
+          <a href={url(`tools/${t.slug}`)} class="tool-card card flex flex-col p-5 hover:border-accent" data-search={`${t.name} ${t.summary} ${t.category}`.toLowerCase()}>
+            <p class="font-semibold">{t.name}{t.featured && <span class="ml-2 align-middle text-[10px] font-medium text-accent">★</span>}</p>
+            <p class="mt-2 flex-1 text-sm text-muted">{t.summary}</p>
+            <p class="mt-4 text-sm text-accent">Open tool →</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+  <p id="no-results" class="mt-10 hidden text-center text-sm text-muted">No tools match your search.</p>
+</Base>
+
+<style>
+  .cat-chip { border-color: var(--line); color: var(--muted); }
+  .cat-chip[aria-pressed='true'] { border-color: var(--accent); background: var(--accent); color: #fff; }
+</style>
+
+<script>
+  const input = document.getElementById('tool-search') as HTMLInputElement;
+  const count = document.getElementById('tool-count')!;
+  const none = document.getElementById('no-results')!;
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.cat-chip')];
+  const cards = [...document.querySelectorAll<HTMLElement>('.tool-card')];
+  const groups = [...document.querySelectorAll<HTMLElement>('.tool-group')];
+  let cat = 'All';
+  function apply() {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    for (const g of groups) {
+      let inGroup = 0;
+      for (const c of g.querySelectorAll<HTMLElement>('.tool-card')) {
+        const ok = (cat === 'All' || g.dataset.cat === cat) && (!q || c.dataset.search!.includes(q));
+        c.style.display = ok ? '' : 'none';
+        if (ok) inGroup++;
+      }
+      g.style.display = inGroup ? '' : 'none';
+      shown += inGroup;
+    }
+    count.textContent = `${shown}/${cards.length} tools`;
+    none.classList.toggle('hidden', shown > 0);
+  }
+  input.addEventListener('input', apply);
+  chips.forEach((ch) => ch.addEventListener('click', () => {
+    cat = ch.dataset.cat!;
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === ch)));
+    apply();
+  }));
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); input.focus(); }
+    if (e.key === 'Enter' && document.activeElement === input) {
+      const first = cards.find((c) => c.style.display !== 'none');
+      if (first) (first as HTMLAnchorElement).click();
+    }
+  });
+</script>

@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { experience } from '../data/profile';
+---
+<Base title="Experience" description="Career history: healthcare data analytics and engineering at IQVIA, Cedar Gate Technologies and Nimble Clinical Research.">
+  <h1 class="text-4xl font-bold tracking-tight">Experience</h1>
+  <p class="mt-4 max-w-2xl text-muted">From backend engineering in fintech to healthcare data at scale: building pipelines as systems, not one-off scripts.</p>
+
+  <div class="mt-12 divide-y divide-line">
+    {experience.map((r) => (
+      <article class="grid gap-3 py-8 sm:grid-cols-[180px_1fr] sm:gap-8">
+        <div class="text-sm">
+          <p class="text-muted">{r.start} – {r.end}</p>
+          {r.end === 'Present' && <p class="mt-1 text-xs text-accent">Current role</p>}
+          <p class="mt-1 text-xs text-muted">{r.type}</p>
+        </div>
+        <div>
+          <h2 class="text-lg font-semibold">{r.company}</h2>
+          <p class="text-fg/90">{r.title}</p>
+          <p class="mt-1 text-xs text-muted">{r.location}</p>
+          <ul class="mt-4 space-y-2 text-sm text-muted leading-relaxed list-disc pl-5 marker:text-accent">
+            {r.bullets.map((b) => <li>{b}</li>)}
+          </ul>
+          <div class="mt-4 flex flex-wrap gap-1.5">{r.skills.map((s) => <span class="chip">{s}</span>)}</div>
+        </div>
+      </article>
+    ))}
+  </div>
+</Base>

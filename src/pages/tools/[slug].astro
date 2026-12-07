@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import { tools, getTool } from '../../lib/tools-registry';
+import { url } from '../../lib/url';
+import DiffTool from '../../components/tools/DiffTool';
+import RegexTool from '../../components/tools/RegexTool';
+import PasswordTool from '../../components/tools/PasswordTool';
+import GitignoreTool from '../../components/tools/GitignoreTool';
+import JsonTool from '../../components/tools/JsonTool';
+import CsvJsonTool from '../../components/tools/CsvJsonTool';
+import Base64Tool from '../../components/tools/Base64Tool';
+
+export function getStaticPaths() {
+  return tools.map((t) => ({ params: { slug: t.slug } }));
+}
+const tool = getTool(Astro.params.slug!)!;
+const others = tools.filter((t) => t.slug !== tool.slug && t.category === tool.category).slice(0, 3);
+---
+<Base title={tool.name} description={tool.description}>
+  <div>
+    <a href={url('tools')} class="text-sm text-muted hover:text-accent">← Back to tools</a>
+    <h1 class="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">{tool.name}</h1>
+    <p class="mt-2 text-muted">{tool.description}</p>
+    <div class="mt-8">
+      {tool.slug === 'diff' && <DiffTool client:only="react" />}
+      {tool.slug === 'regex' && <RegexTool client:only="react" />}
+      {tool.slug === 'password' && <PasswordTool client:only="react" />}
+      {tool.slug === 'gitignore' && <GitignoreTool client:only="react" />}
+      {tool.slug === 'json' && <JsonTool client:only="react" />}
+      {tool.slug === 'csv-json' && <CsvJsonTool client:only="react" />}
+      {tool.slug === 'base64' && <Base64Tool client:only="react" />}
+    </div>
+    <p class="mt-8 flex items-center gap-2 text-xs text-muted">
+      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      100% client-side · nothing leaves your browser
+    </p>
+    {others.length > 0 && (
+      <div class="mt-12">
+        <p class="text-xs font-semibold uppercase tracking-wider text-muted">More {tool.category.toLowerCase()} tools</p>
+        <div class="mt-3 grid gap-3 sm:grid-cols-3">
+          {others.map((t) => <a href={url(`tools/${t.slug}`)} class="card p-4 hover:border-accent"><p class="text-sm font-semibold">{t.name}</p><p class="mt-1 text-xs text-muted">{t.summary}</p></a>)}
+        </div>
+      </div>
+    )}
+  </div>
+</Base>

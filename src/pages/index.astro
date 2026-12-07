@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import Photo from '../components/Photo.astro';
+import { profile, stats, experience, strengths, certifications, projects } from '../data/profile';
+import { tools } from '../lib/tools-registry';
+import { url } from '../lib/url';
+const current = experience.filter((r) => r.end === 'Present');
+const featuredTools = tools.filter((t) => t.featured);
+---
+<Base>
+  <section class="pt-2">
+    <div class="flex items-center gap-4">
+      <Photo name={profile.avatarPhoto} alt={profile.name} width={64} height={64} eager class="h-16 w-16 rounded-full border border-line object-cover" />
+      <div class="text-sm">
+        <p class="font-medium">{profile.tagline}</p>
+        <p class="text-muted">📍 {profile.location}</p>
+      </div>
+    </div>
+    <h1 class="mt-8 text-4xl font-bold tracking-tight sm:text-6xl">{profile.name}<span class="text-accent">.</span></h1>
+    <p class="mt-4 text-lg text-fg/90 sm:text-xl">{profile.title}</p>
+    <p class="mt-4 max-w-2xl text-muted leading-relaxed">{profile.pitch}</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href={url('experience')} class="btn-primary">Explore my career →</a>
+      <a href={url('contact')} class="btn-ghost">Get in touch ↗</a>
+    </div>
+  </section>
+
+  <section class="mt-14 grid grid-cols-2 gap-6 border-y border-line py-8 sm:grid-cols-4">
+    {stats.map((s) => (
+      <div>
+        <p class="text-2xl font-semibold">{s.value}</p>
+        <p class="mt-1 text-xs text-muted">{s.label}</p>
+      </div>
+    ))}
+  </section>
+
+  <section class="mt-16">
+    <SectionHeader eyebrow="Where I work" title="Current role" href={url('experience')} linkLabel="Full experience" />
+    <div class="grid gap-4">
+      {current.map((r) => (
+        <a href={url('experience')} class="card p-5 transition-colors hover:border-accent">
+          <p class="font-semibold">{r.company}</p>
+          <p class="mt-1 text-sm text-muted">{r.title}</p>
+          <p class="mt-1 text-xs text-accent">{r.start} – {r.end}</p>
+          <p class="mt-3 text-sm text-muted leading-relaxed">{r.bullets[0]}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-16">
+    <SectionHeader eyebrow="What I bring" title="Clean data, built to be trusted." />
+    <div class="grid gap-4 sm:grid-cols-3">
+      {strengths.map((s) => (
+        <div class="card p-5">
+          <p class="font-semibold">{s.title}</p>
+          <p class="mt-2 text-sm text-muted leading-relaxed">{s.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-16">
+    <SectionHeader eyebrow="Selected work" title="Projects" href={url('projects')} linkLabel="All projects" />
+    <div class="grid gap-4 sm:grid-cols-2">
+      {projects.slice(0, 2).map((p) => (
+        <div class="card p-5">
+          <p class="font-semibold">{p.name}</p>
+          <p class="mt-2 text-sm text-muted leading-relaxed">{p.description}</p>
+          <div class="mt-3 flex flex-wrap gap-1.5">{p.tech.map((t) => <span class="chip">{t}</span>)}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-16">
+    <SectionHeader eyebrow="Engineering resources" title="Developer toolbox" href={url('tools')} linkLabel="All tools" />
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {featuredTools.map((t) => (
+        <a href={url(`tools/${t.slug}`)} class="card p-5 transition-colors hover:border-accent">
+          <p class="font-semibold">{t.name}</p>
+          <p class="mt-2 text-sm text-muted">{t.summary}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-16 grid gap-4 sm:grid-cols-2">
+    <a href={url('about')} class="card p-6 hover:border-accent">
+      <p class="eyebrow">Credentials</p>
+      <p class="mt-2 font-semibold">{certifications.length} certifications · MSc in progress</p>
+      <p class="mt-2 text-sm text-muted">Data engineering, SQL, Python, HIPAA and healthcare data science.</p>
+      <p class="mt-3 text-sm text-accent">About me →</p>
+    </a>
+    <a href={url('contact')} class="card p-6 hover:border-accent">
+      <p class="eyebrow">Let's talk</p>
+      <p class="mt-2 font-semibold">Working on healthcare data problems?</p>
+      <p class="mt-2 text-sm text-muted">I'd like to hear about it.</p>
+      <p class="mt-3 text-sm text-accent">Contact →</p>
+    </a>
+  </section>
+</Base>
