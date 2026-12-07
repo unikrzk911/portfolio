@@ -12,7 +12,7 @@ export const profile = {
   avatarPhoto: 'avatar',
   portraitPhoto: 'portrait',
   email: 'unique.rajak.p@gmail.com', // shown on the site
-  contactFormEmail: 'unique.rajak.p+portfolio@gmail.com', // contact form send target only
+  contactFormEmail: 'unikrzk911+website@gmail.com', // contact form send target only
   linkedin: 'https://www.linkedin.com/in/uniquerajak',
   github: 'https://github.com/unikrzk911',
 };

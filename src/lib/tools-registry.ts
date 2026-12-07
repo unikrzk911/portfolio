@@ -12,13 +12,13 @@ export type ToolMeta = {
 export const categories: ToolCategory[] = ['Text & Code', 'Security & Secrets', 'Encoding & Data'];
 
 export const tools: ToolMeta[] = [
-  { slug: 'diff', name: 'Text / Config Diff', category: 'Text & Code', featured: true,
+  { slug: 'diff', name: 'Text/Config Diff Checker', category: 'Text & Code', featured: true,
     summary: 'Compare two texts by line, word or character.',
     description: 'Compare two blocks of text or config side by side or unified, with line, word and character level highlighting.' },
   { slug: 'regex', name: 'Regex Tester', category: 'Text & Code', featured: true,
     summary: 'Live matching, capture groups and replace preview.',
     description: 'Test JavaScript regular expressions live with highlighted matches, capture groups, replace preview and a cheat sheet.' },
-  { slug: 'password', name: 'Password / Secret Generator', category: 'Security & Secrets', featured: true,
+  { slug: 'password', name: 'Password Generator', category: 'Security & Secrets', featured: true,
     summary: 'Strong passwords, passphrases and tokens via Web Crypto.',
     description: 'Generate cryptographically strong passwords, passphrases, hex secrets and URL-safe tokens in your browser.' },
   { slug: 'gitignore', name: '.gitignore Generator', category: 'Text & Code', featured: true,
