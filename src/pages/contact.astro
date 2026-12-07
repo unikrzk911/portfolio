@@ -23,9 +23,8 @@ const linkedinHandle = profile.linkedin.replace(/^https:\/\/(www\.)?/, '');
       <p class="text-xs font-medium text-muted">Send a note</p>
       <div class="mt-4 grid gap-3 sm:grid-cols-2">
         <input name="name" required class="input" placeholder="Your name" autocomplete="name" aria-label="Your name" />
-        <input name="from" type="email" required class="input" placeholder="you@domain.com" autocomplete="email" aria-label="Your email" />
+        <input name="subject" class="input" placeholder="Subject" aria-label="Subject" />
       </div>
-      <input name="subject" class="input mt-3" placeholder="Subject" aria-label="Subject" />
       <textarea name="message" required rows="6" class="input mt-3 resize-y" placeholder="Your message" aria-label="Message"></textarea>
       <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
         <p class="text-xs text-muted">Opens your email app with the message ready to send.</p>
@@ -47,7 +46,7 @@ const linkedinHandle = profile.linkedin.replace(/^https:\/\/(www\.)?/, '');
     const data = new FormData(form);
     const field = (key: string) => String(data.get(key) ?? '').trim();
     const subject = field('subject') || `Hello from ${field('name')}`;
-    const body = `${field('message')}\n\n— ${field('name')} (${field('from')})`;
+    const body = `${field('message')}\n\n— ${field('name')}`;
     const to = form.dataset.email ?? '';
     window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
